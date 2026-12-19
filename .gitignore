@@ -1,0 +1,7 @@
+# Originals stay local: photos may embed GPS coordinates
+design/*
+!design/.gitkeep
+.env
+.env.*
+.claude/settings.local.json
+.DS_Store
