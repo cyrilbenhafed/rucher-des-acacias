@@ -22,8 +22,7 @@ a { color: inherit; text-underline-offset: .25em; }
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 
-.button { display: inline-block; border: 0; font: inherit; cursor: pointer; padding: .55rem 1.25rem; background: var(--ink); border-radius: 4px; color: var(--paper); font-weight: 700; text-decoration: none; }
-.button:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.button { display: inline-block; padding: .55rem 1.25rem; background: var(--ink); border-radius: 4px; color: var(--paper); font-weight: 700; text-decoration: none; }
 .button:hover { background: var(--ink-soft); }
 
 nav {
@@ -65,7 +64,6 @@ h1 ~ p { max-width: 24rem; margin: clamp(.5rem, 1.5svh, 1.25rem) auto 0; text-wr
 .details { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1.25rem; }
 .flag { width: 8rem; height: 6px; margin: clamp(.4rem, 1.4svh, 1rem) auto clamp(.3rem, 1svh, .75rem); background: linear-gradient(90deg, #1b2f5b 33.3%, #fff 33.3% 66.6%, #d3202f 66.6%); }
 
-address { margin-top: clamp(.75rem, 2.5svh, 2rem); font-style: normal; line-height: 1.45; }
 
 /* The label's drawing as a frieze, standing on the kraft footer.
    --u is the drawn size of one label pixel, shared by every engraving
@@ -108,28 +106,6 @@ footer a:hover { text-decoration: underline; }
 .legal p, .legal h1 ~ p { max-width: none; margin: .6rem 0 0; font-size: 1.125rem; text-wrap: wrap; overflow-wrap: anywhere; }
 
 /* Order page */
-.letter {
-  display: grid;
-  gap: .75rem;
-  justify-items: start;
-  padding: clamp(1rem, 2.5svh, 1.75rem) clamp(1rem, 4vw, 1.75rem);
-  background: var(--kraft) url(images/kraft.jpg);
-  border-radius: 4px;
-  text-align: left;
-}
-.letter label { font: 400 2rem/1 Italiana, Georgia, serif; }
-.letter textarea {
-  width: 100%;
-  padding: .75rem;
-  border: 1px solid #8a7660;
-  border-radius: 4px;
-  background: #fffdf8;
-  color: inherit;
-  font: inherit;
-  line-height: 1.4;
-  resize: vertical;
-}
-.letter p { margin: 0; font-size: .95rem; line-height: 1.4; overflow-wrap: anywhere; }
 .order-page .grass { flex: 1; }
 
 @media (min-width: 56rem) {
@@ -142,6 +118,7 @@ footer a:hover { text-decoration: underline; }
     gap: calc(171 * var(--u) + 3rem);
     padding-bottom: calc(94 * var(--u) + .5rem);
   }
+  .order-page .label h2 { font-size: clamp(3.5rem, min(6vw, 13svh), 6rem); }
   .order-page h1 { font-size: clamp(3.25rem, min(5.5vw, 12svh), 5rem); }
 }
 

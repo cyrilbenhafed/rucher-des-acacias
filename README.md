@@ -28,9 +28,16 @@ dans `site/fonts/`.
 
 ## Commande
 
-Le formulaire de `commander.html` ouvre la messagerie du visiteur avec
-le texte prérempli (`mailto:`). Choix délibéré : aucun service tiers ne
-reçoit les messages, et le site ne collecte aucune donnée.
+La page `commander.html` annonce des commandes « à venir ». Le
+formulaire prévu est prêt dans le commit « Site : accueil, commande et
+mentions légales » : il ouvre la messagerie du visiteur avec le texte
+prérempli (`mailto:`), car aucun service tiers ne doit recevoir les
+messages. Livraison uniquement.
+
+## Publication
+
+Un push sur `main` publie `site/` sur GitHub Pages
+(`.github/workflows/pages.yml`).
 
 ## Voir le site en local
 
@@ -47,13 +54,15 @@ donne `tailscale ip -4`.
 ## À faire
 
 - [ ] Contenu à compléter : autres articles, photos.
-- [ ] Créer la boîte `contact@rucher-des-acacias.fr` avant la mise en
-      ligne : les commandes y arrivent.
+- [ ] Activer `contact@rucher-des-acacias.fr` avant la mise en ligne :
+      l'adresse figure dans les mentions légales.
+- [ ] Ouvrir les commandes : remettre le formulaire, une fois
+      `contact@` testée.
 - [ ] Téléphone : à ajouter sur `commander.html` et
       `mentions-legales.html` quand le numéro sera connu.
+- L'adresse postale n'est pas publiée, par choix : seule la commune
+  figure sur le site. Ne pas l'ajouter dans le dépôt, qui est public.
 - [ ] Mentions légales à compléter : médiateur de la consommation et
       téléphone de l'hébergeur.
-- [ ] Dépôt GitHub, publication de `site/` par GitHub Actions, domaine et
-      HTTPS. Retirer alors `noindex` de `index.html` et de
-      `commander.html`, mais le garder sur `mentions-legales.html` :
-      l'adresse ne doit figurer que là, sans être mise en avant.
+- [ ] Dépôt GitHub, Pages réglé sur « GitHub Actions », domaine et HTTPS.
+      À l'ouverture au public, retirer `noindex` de des trois pages.
