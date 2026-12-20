@@ -39,9 +39,9 @@ directement, pour que son adresse reste cachée. Livraison uniquement.
 
 `bon-de-commande.html` sert à la fois de feuille à imprimer (A4,
 20 lignes) et de formulaire qui calcule les montants. La saisie reste
-dans le navigateur : rien n'est envoyé ni enregistré. La page n'est liée
-depuis aucune autre et porte `noindex` : on en donne l'adresse aux
-personnes concernées.
+dans le navigateur : rien n'est envoyé ni enregistré. La page est liée
+depuis `commander.html` et porte `noindex` tant que l'accueil ne
+présente ni le miel de châtaignier ni le pot de 1 kg.
 
 `bon-de-commande.pdf` est l'impression de la page vierge. Après un
 changement de prix ou de mise en page, le refaire : ouvrir la page,
@@ -68,6 +68,8 @@ donne `tailscale ip -4`.
 
 ## À faire
 
+- [ ] Présenter le miel de châtaignier et le pot de 1 kg sur le site, puis
+      retirer `noindex` de `bon-de-commande.html`.
 - [ ] Contenu à compléter : autres articles, photos.
 - [ ] Téléphone : à ajouter sur `commander.html` et
       `mentions-legales.html` quand le numéro sera connu.

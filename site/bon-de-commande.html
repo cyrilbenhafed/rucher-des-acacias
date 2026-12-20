@@ -20,7 +20,11 @@
   <main class="sheet">
     <header>
       <h1>Commande groupée</h1>
-      <p class="print-only">Le Rucher des Acacias · contact@rucher-des-acacias.fr</p>
+      <!-- Letterhead, on paper only -->
+      <div class="print-only">
+        <p><strong>Rucher des Acacias</strong><br>Seyssinet-Pariset (Isère)<br>contact@rucher-des-acacias.fr</p>
+        <img src="images/hive.svg" alt="" width="318" height="306">
+      </div>
       <div class="screen-only">
         <p>À imprimer vierge et remplir à la main, ou à remplir ici puis imprimer. Rien n’est envoyé ni enregistré&nbsp;: la saisie disparaît quand la page se ferme.</p>
         <p class="actions">
@@ -33,7 +37,7 @@
 
     <table>
       <colgroup>
-        <col class="col-name"><col class="col-name">
+        <col class="col-name"><col class="col-name"><col class="col-phone">
         <col class="col-jar"><col class="col-jar"><col class="col-jar"><col class="col-jar">
         <col class="col-amount">
       </colgroup>
@@ -41,6 +45,7 @@
         <tr>
           <th scope="col" rowspan="2">Nom</th>
           <th scope="col" rowspan="2">Prénom</th>
+          <th scope="col" rowspan="2">Téléphone</th>
           <th scope="colgroup" colspan="2">Acacia</th>
           <th scope="colgroup" colspan="2">Châtaignier</th>
           <th scope="col" rowspan="2">Montant</th>
@@ -56,7 +61,7 @@
       <tbody></tbody>
       <tfoot>
         <tr>
-          <th scope="row" colspan="2">Total</th>
+          <th scope="row" colspan="3">Total</th>
           <td data-label="Acacia 500&nbsp;g"><output></output></td>
           <td data-label="Acacia 1&nbsp;kg"><output></output></td>
           <td data-label="Châtaignier 500&nbsp;g"><output></output></td>
@@ -70,6 +75,7 @@
       <tr class="empty">
         <td data-label="Nom"><input type="text" aria-label="Nom" autocomplete="off"></td>
         <td data-label="Prénom"><input type="text" aria-label="Prénom" autocomplete="off"></td>
+        <td class="phone" data-label="Téléphone"><input type="tel" aria-label="Téléphone" autocomplete="off"></td>
         <td data-label="Acacia 500&nbsp;g"><input type="number" min="0" inputmode="numeric" aria-label="Acacia, pots de 500 g" autocomplete="off"></td>
         <td data-label="Acacia 1&nbsp;kg"><input type="number" min="0" inputmode="numeric" aria-label="Acacia, pots de 1 kg" autocomplete="off"></td>
         <td data-label="Châtaignier 500&nbsp;g"><input type="number" min="0" inputmode="numeric" aria-label="Châtaignier, pots de 500 g" autocomplete="off"></td>

@@ -166,9 +166,10 @@ footer a:hover { text-decoration: underline; }
 .sheet tfoot td { font-weight: 700; }
 .sheet .amount { padding-right: .6rem; text-align: right; white-space: nowrap; }
 .sheet .amount::after { content: "\a0€"; }
-.col-name { width: 22%; }
-.col-jar { width: 10.5%; }
-.col-amount { width: 14%; }
+.col-name { width: 18%; }
+.col-phone { width: 18%; }
+.col-jar { width: 8.5%; }
+.col-amount { width: 12%; }
 .sheet input { display: block; width: 100%; height: 2.75rem; padding: 0 .6rem; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; }
 .sheet input[type=number] { text-align: center; appearance: textfield; }
 .sheet input::-webkit-inner-spin-button { display: none; }
@@ -182,7 +183,7 @@ footer a:hover { text-decoration: underline; }
   /* Only the next free card is shown */
   .sheet tr.empty ~ tr.empty { display: none; }
   .sheet th, .sheet td { border: 0; }
-  .sheet tfoot th, .sheet td.amount { grid-column: 1 / -1; }
+  .sheet tfoot th, .sheet td.phone, .sheet td.amount { grid-column: 1 / -1; }
   .sheet td { height: auto; padding: .5rem .6rem; text-align: left; }
   .sheet td::before { content: attr(data-label); display: block; font-size: .9rem; font-weight: 400; }
   .sheet td input { border: 1px solid #8a7660; border-radius: 4px; text-align: left; }
@@ -193,11 +194,13 @@ footer a:hover { text-decoration: underline; }
 @media print {
   .sheet-page { display: block; background: none; font-size: 11pt; }
   .sheet-page nav, .sheet-page footer, .screen-only { display: none; }
-  .print-only { display: block; }
+  .sheet header { display: flex; justify-content: space-between; align-items: center; }
+  .print-only { display: flex; align-items: center; gap: 4mm; text-align: right; }
+  .print-only img { height: 22mm; width: auto; }
   .sheet { max-width: none; padding: 0; }
   .sheet h1 { font-size: 28pt; }
-  .sheet header p { margin: 1mm 0 0; font-size: 11pt; }
-  .sheet table { margin-top: 5mm; }
+  .sheet header p { margin: 0; font-size: 11pt; line-height: 1.35; }
+  .sheet table { margin-top: 4mm; }
   .sheet th { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .sheet td { height: 10mm; background: none; }
   .sheet input { height: 9.5mm; }
