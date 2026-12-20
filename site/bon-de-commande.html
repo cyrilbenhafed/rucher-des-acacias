@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bon de commande groupée, Le Rucher des Acacias</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#faf5eb">
+  <link rel="icon" href="images/bee-1.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/italiana.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <style>@page { size: A4 portrait; margin: 12mm; }</style>
+</head>
+<body class="sheet-page">
+  <nav aria-label="Navigation principale">
+    <a href="./">Accueil</a>
+    <a class="button" href="commander.html">Commander</a>
+  </nav>
+
+  <main class="sheet">
+    <header>
+      <h1>Commande groupée</h1>
+      <p class="print-only">Le Rucher des Acacias · contact@rucher-des-acacias.fr</p>
+      <div class="screen-only">
+        <p>À imprimer vierge et remplir à la main, ou à remplir ici puis imprimer. Rien n’est envoyé ni enregistré&nbsp;: la saisie disparaît quand la page se ferme.</p>
+        <p class="actions">
+          <a class="button" href="bon-de-commande.pdf">Feuille vierge (PDF)</a>
+          <button class="button" id="print" type="button">Imprimer ma saisie</button>
+        </p>
+        <noscript><p>La saisie en ligne demande JavaScript. La feuille vierge reste disponible.</p></noscript>
+      </div>
+    </header>
+
+    <table>
+      <colgroup>
+        <col class="col-name"><col class="col-name">
+        <col class="col-jar"><col class="col-jar"><col class="col-jar"><col class="col-jar">
+        <col class="col-amount">
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col" rowspan="2">Nom</th>
+          <th scope="col" rowspan="2">Prénom</th>
+          <th scope="colgroup" colspan="2">Acacia</th>
+          <th scope="colgroup" colspan="2">Châtaignier</th>
+          <th scope="col" rowspan="2">Montant</th>
+        </tr>
+        <tr>
+          <!-- data-price (euros) is what the script multiplies by -->
+          <th scope="col" data-price="7">500&nbsp;g<span>7&nbsp;€</span></th>
+          <th scope="col" data-price="14">1&nbsp;kg<span>14&nbsp;€</span></th>
+          <th scope="col" data-price="7">500&nbsp;g<span>7&nbsp;€</span></th>
+          <th scope="col" data-price="14">1&nbsp;kg<span>14&nbsp;€</span></th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+      <tfoot>
+        <tr>
+          <th scope="row" colspan="2">Total</th>
+          <td data-label="Acacia 500&nbsp;g"><output></output></td>
+          <td data-label="Acacia 1&nbsp;kg"><output></output></td>
+          <td data-label="Châtaignier 500&nbsp;g"><output></output></td>
+          <td data-label="Châtaignier 1&nbsp;kg"><output></output></td>
+          <td class="amount" data-label="Montant"><output></output></td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <template>
+      <tr class="empty">
+        <td data-label="Nom"><input type="text" aria-label="Nom" autocomplete="off"></td>
+        <td data-label="Prénom"><input type="text" aria-label="Prénom" autocomplete="off"></td>
+        <td data-label="Acacia 500&nbsp;g"><input type="number" min="0" inputmode="numeric" aria-label="Acacia, pots de 500 g" autocomplete="off"></td>
+        <td data-label="Acacia 1&nbsp;kg"><input type="number" min="0" inputmode="numeric" aria-label="Acacia, pots de 1 kg" autocomplete="off"></td>
+        <td data-label="Châtaignier 500&nbsp;g"><input type="number" min="0" inputmode="numeric" aria-label="Châtaignier, pots de 500 g" autocomplete="off"></td>
+        <td data-label="Châtaignier 1&nbsp;kg"><input type="number" min="0" inputmode="numeric" aria-label="Châtaignier, pots de 1 kg" autocomplete="off"></td>
+        <td class="amount" data-label="Montant"><output></output></td>
+      </tr>
+    </template>
+  </main>
+
+  <footer><a href="mentions-legales.html">Mentions légales</a></footer>
+
+  <script>
+    const ROWS_PER_PAGE = 20; // fills one A4 sheet, see .sheet in styles.css
+    const prices = [...document.querySelectorAll('[data-price]')].map((th) => Number(th.dataset.price));
+    const tbody = document.querySelector('tbody');
+    const totals = [...document.querySelectorAll('tfoot output')];
+
+    const addRow = () => tbody.append(document.querySelector('template').content.cloneNode(true));
+    // Zero is left blank, as on paper
+    const show = (output, value) => { output.textContent = value || ''; };
+
+    function update() {
+      const sums = prices.map(() => 0);
+      let total = 0;
+      for (const row of tbody.rows) {
+        const inputs = [...row.querySelectorAll('input')];
+        row.classList.toggle('empty', inputs.every((input) => !input.value && !input.validity.badInput));
+        let amount = 0;
+        row.querySelectorAll('input[type=number]').forEach((input, i) => {
+          const count = input.validity.valid ? Number(input.value) : 0;
+          sums[i] += count;
+          amount += count * prices[i];
+        });
+        show(row.querySelector('output'), amount);
+        total += amount;
+      }
+      [...sums, total].forEach((value, i) => show(totals[i], value));
+      if (!tbody.lastElementChild.classList.contains('empty')) addRow();
+    }
+
+    for (let i = 0; i < ROWS_PER_PAGE; i++) addRow();
+    tbody.addEventListener('input', update);
+    document.getElementById('print').addEventListener('click', () => window.print());
+    window.addEventListener('beforeunload', (event) => {
+      if (tbody.querySelector('tr:not(.empty)')) event.preventDefault();
+    });
+  </script>
+</body>
+</html>

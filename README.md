@@ -10,9 +10,10 @@ sur GitHub Pages.
 
 ## Structure
 
-- `site/` : le site publié, et rien d'autre. Trois pages, `index.html`
-  (accueil), `commander.html` (contact) et `mentions-legales.html`, avec
-  une feuille de style commune. Navigation et pied de page sont recopiés
+- `site/` : le site publié, et rien d'autre. Quatre pages, `index.html`
+  (accueil), `commander.html` (contact), `bon-de-commande.html`
+  (commande groupée) et `mentions-legales.html`, avec une feuille de
+  style commune. Navigation et pied de page sont recopiés
   dans chacune : les modifier ensemble.
 - `design/` : maquettes, photos originales, étiquettes. Ignoré par git.
 
@@ -33,6 +34,20 @@ le texte prérempli (`mailto:`) : le site ne reçoit ni ne stocke aucun
 message. `contact@rucher-des-acacias.fr` est un alias qui transfère à
 l'apiculteur ; il répond au message transféré, jamais
 directement, pour que son adresse reste cachée. Livraison uniquement.
+
+### Commande groupée
+
+`bon-de-commande.html` sert à la fois de feuille à imprimer (A4,
+20 lignes) et de formulaire qui calcule les montants. La saisie reste
+dans le navigateur : rien n'est envoyé ni enregistré. La page n'est liée
+depuis aucune autre et porte `noindex` : on en donne l'adresse aux
+personnes concernées.
+
+`bon-de-commande.pdf` est l'impression de la page vierge. Après un
+changement de prix ou de mise en page, le refaire : ouvrir la page,
+« Imprimer ma saisie » sans rien saisir, enregistrer en PDF sans
+en-têtes ni pieds de page. Les prix sont dans l'en-tête du tableau, en
+double : le texte affiché et `data-price`, qui sert au calcul.
 
 ## Publication
 
