@@ -28,11 +28,11 @@ dans `site/fonts/`.
 
 ## Commande
 
-La page `commander.html` annonce des commandes « à venir ». Le
-formulaire prévu est prêt dans le commit « Site : accueil, commande et
-mentions légales » : il ouvre la messagerie du visiteur avec le texte
-prérempli (`mailto:`), car aucun service tiers ne doit recevoir les
-messages. Livraison uniquement.
+Le formulaire de `commander.html` ouvre la messagerie du visiteur avec
+le texte prérempli (`mailto:`) : le site ne reçoit ni ne stocke aucun
+message. `contact@rucher-des-acacias.fr` est un alias qui transfère à
+l'apiculteur ; il répond au message transféré, jamais
+directement, pour que son adresse reste cachée. Livraison uniquement.
 
 ## Publication
 
@@ -54,15 +54,11 @@ donne `tailscale ip -4`.
 ## À faire
 
 - [ ] Contenu à compléter : autres articles, photos.
-- [ ] Activer `contact@rucher-des-acacias.fr` avant la mise en ligne :
-      l'adresse figure dans les mentions légales.
-- [ ] Ouvrir les commandes : remettre le formulaire, une fois
-      `contact@` testée.
 - [ ] Téléphone : à ajouter sur `commander.html` et
       `mentions-legales.html` quand le numéro sera connu.
 - L'adresse postale n'est pas publiée, par choix : seule la commune
   figure sur le site. Ne pas l'ajouter dans le dépôt, qui est public.
 - [ ] Mentions légales à compléter : médiateur de la consommation et
       téléphone de l'hébergeur.
-- [ ] Dépôt GitHub, Pages réglé sur « GitHub Actions », domaine et HTTPS.
-      À l'ouverture au public, retirer `noindex` de des trois pages.
+- [ ] Cocher « Enforce HTTPS » dans GitHub Pages dès que le certificat est
+      créé.
