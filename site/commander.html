@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Remove when the site goes live -->
+  <meta name="robots" content="noindex">
+  <title>Commander du miel, Le Rucher des Acacias</title>
+  <meta name="description" content="Commander le miel du Rucher des Acacias par courriel. Pot de 500 g, 7 €.">
+  <meta name="theme-color" content="#faf5eb">
+  <link rel="icon" href="images/bee-1.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/italiana.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="order-page">
+  <nav aria-label="Navigation principale">
+    <a href="./">Accueil</a>
+    <a class="button" href="commander.html" aria-current="page">Commander</a>
+  </nav>
+
+  <main>
+    <div class="order">
+      <div>
+        <h1>Commander</h1>
+        <p>Le pot de 500&nbsp;g est à <strong>7&nbsp;€</strong>. Écrivez à Yassine pour commander.</p>
+        <p><a href="mailto:contact@rucher-des-acacias.fr?subject=Commande%20de%20miel">contact@rucher-des-acacias.fr</a></p>
+        <address>
+          <strong>Rucher des Acacias</strong><br>
+          Seyssinet-Pariset (Isère)
+        </address>
+      </div>
+
+      <!-- A GET form on a mailto: address fills the email's subject and
+           body from the field names, without any third party -->
+      <form class="letter" action="mailto:contact@rucher-des-acacias.fr" method="get">
+        <input type="hidden" name="subject" value="Commande de miel">
+        <label for="message">Votre message</label>
+        <textarea id="message" name="body" rows="7" required aria-describedby="message-help">Bonjour Yassine,
+
+Je souhaite commander 1 pot de miel de 500&nbsp;g.
+
+Nom :
+Téléphone :</textarea>
+        <button class="button">Continuer dans ma messagerie</button>
+        <p id="message-help">Votre messagerie s’ouvre avec ce texte, il ne reste qu’à l’envoyer.</p>
+      </form>
+    </div>
+
+    <div class="scene">
+      <span class="grass"></span>
+      <img class="beekeeper" src="images/beekeeper.svg" alt="Dessin à l'encre d'un apiculteur de dos, en chapeau à large bord" width="171" height="366">
+      <span class="grass"></span>
+    </div>
+  </main>
+
+  <footer><a href="mentions-legales.html">Mentions légales</a></footer>
+
+  <script>
+    // Chromium encodes spaces as "+", which mail apps show literally
+    document.querySelector('.letter').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const form = event.target;
+      const body = form.elements.body.value.replace(/\r?\n/g, '\r\n');
+      location.href = `${form.action}?subject=${encodeURIComponent(form.elements.subject.value)}&body=${encodeURIComponent(body)}`;
+    });
+  </script>
+</body>
+</html>

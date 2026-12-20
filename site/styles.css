@@ -1,3 +1,152 @@
+/* "Rucher Text" is Lato reduced to Latin characters, renamed as its licence requires */
+@font-face { font-family: Italiana; src: url(fonts/italiana.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Rucher Text"; src: url(fonts/text-regular.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Rucher Text"; font-weight: 700; src: url(fonts/text-bold.woff2) format("woff2"); font-display: swap; }
+
+/* Colours sampled from the jar label */
+:root {
+  --paper: #faf5eb;
+  --kraft: #e0cfb4;
+  --ink: #211a14;
+  --ink-soft: #5a4b3c;
+  /* Keeps the content, the nav and the drawing on the same 68rem column */
+  --gutter: max(clamp(1.5rem, 6vw, 5rem), (100vw - 68rem) / 2);
+}
+
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; }
+body { display: flex; flex-direction: column; min-height: 100svh; margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.6 "Rucher Text", system-ui, sans-serif; }
 img { max-width: 100%; height: auto; }
+h1, h2 { margin: 0; font-family: Italiana, Georgia, serif; font-weight: 400; line-height: 1.05; text-wrap: balance; }
+h2 { font-size: clamp(2.5rem, 6vw, 3.75rem); }
+a { color: inherit; text-underline-offset: .25em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+.button { display: inline-block; border: 0; font: inherit; cursor: pointer; padding: .55rem 1.25rem; background: var(--ink); border-radius: 4px; color: var(--paper); font-weight: 700; text-decoration: none; }
+.button:focus-visible, textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.button:hover { background: var(--ink-soft); }
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1rem;
+  padding: .75rem var(--gutter);
+  background: var(--paper);
+}
+nav a:not(.button) { padding: .55rem .5rem; text-decoration: none; }
+nav a:not(.button):hover, nav a:not(.button)[aria-current] { text-decoration: underline; }
+
+main { flex: 1; display: flex; flex-direction: column; }
+
+/* Sizes below also follow the window height (svh), so that the drawing
+   stays visible without scrolling on small laptop screens */
+.intro, .order {
+  flex: 1;
+  display: grid;
+  gap: clamp(1rem, 2.5svh, 2.5rem);
+  align-content: center;
+  padding: .5rem var(--gutter) clamp(1rem, 3svh, 3rem);
+  text-align: center;
+}
+h1 { font-size: clamp(2.75rem, min(15vw, 8.5svh), 5rem); }
+h1 span { display: block; }
+h1 ~ p { max-width: 24rem; margin: clamp(.5rem, 1.5svh, 1.25rem) auto 0; text-wrap: balance; }
+
+/* Presented like the label on the jar */
+.label { padding: clamp(.75rem, 2.2svh, 1.75rem) 1rem; background: var(--kraft) url(images/kraft.jpg); border-radius: 4px; }
+.label h2 { position: relative; width: max-content; margin: 0 auto; font-size: clamp(4rem, min(22vw, 13svh), 8rem); line-height: 1; }
+.label h2 img { position: absolute; top: 0; right: .28em; width: .34em; }
+.label p { margin: 0; line-height: 1.4; }
+.label .price { font-size: 2rem; line-height: 1.25; }
+.details { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1.25rem; }
+.flag { width: 8rem; height: 6px; margin: clamp(.4rem, 1.4svh, 1rem) auto clamp(.3rem, 1svh, .75rem); background: linear-gradient(90deg, #1b2f5b 33.3%, #fff 33.3% 66.6%, #d3202f 66.6%); }
+
+address { margin-top: clamp(.75rem, 2.5svh, 2rem); font-style: normal; line-height: 1.45; }
+
+/* The label's drawing as a frieze, standing on the kraft footer.
+   --u is the drawn size of one label pixel, shared by every engraving
+   so that the grass lines up from one image to the next. */
+.scene {
+  --u: clamp(.3px, min(.105vw, .1svh), 1px);
+  display: flex;
+  align-items: flex-end;
+}
+.scene img { flex: none; display: block; }
+.hive { width: calc(318 * var(--u)); }
+.beekeeper { width: calc(171 * var(--u)); }
+.grass {
+  flex: 0 0 var(--gutter);
+  height: calc(94 * var(--u));
+  background: url(images/meadow.svg) 0 100% / calc(387 * var(--u)) auto repeat-x;
+}
+.grass:first-child { background-position: 100% 100%; }
+.middle { flex: 1; position: relative; }
+.bee { position: absolute; width: calc(76 * var(--u)); }
+.bee-left { bottom: 190%; left: 22%; }
+.bee-right { bottom: 260%; right: 18%; }
+
+@media (min-width: 56rem) {
+  .intro, .order { grid-template-columns: 1.3fr 1fr; gap: 4rem; align-items: center; text-align: left; }
+  h1 { font-size: clamp(4rem, min(8vw, 14svh), 7rem); }
+  h1 ~ p { margin-inline: 0; font-size: 1.25rem; }
+  .label { text-align: center; }
+  .details { flex-direction: column; }
+  .scene { --u: clamp(.36px, min(.16vw, .1svh), 1px); }
+}
+
+footer { background: var(--kraft); text-align: center; font-size: .9rem; line-height: 1.4; }
+footer a { display: inline-block; padding: .35rem 1rem; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+.legal { width: 100%; max-width: calc(40rem + 2 * var(--gutter)); padding: 1rem var(--gutter) 4rem; }
+.legal h1 { font-size: clamp(2.5rem, 10vw, 4rem); }
+.legal h2 { margin-top: 2.25rem; font-size: 1.9rem; }
+.legal p, .legal h1 ~ p { max-width: none; margin: .6rem 0 0; font-size: 1.125rem; text-wrap: wrap; overflow-wrap: anywhere; }
+
+/* Order page */
+.letter {
+  display: grid;
+  gap: .75rem;
+  justify-items: start;
+  padding: clamp(1rem, 2.5svh, 1.75rem) clamp(1rem, 4vw, 1.75rem);
+  background: var(--kraft) url(images/kraft.jpg);
+  border-radius: 4px;
+  text-align: left;
+}
+.letter label { font: 400 2rem/1 Italiana, Georgia, serif; }
+.letter textarea {
+  width: 100%;
+  padding: .75rem;
+  border: 1px solid #8a7660;
+  border-radius: 4px;
+  background: #fffdf8;
+  color: inherit;
+  font: inherit;
+  line-height: 1.4;
+  resize: vertical;
+}
+.letter p { margin: 0; font-size: .95rem; line-height: 1.4; overflow-wrap: anywhere; }
+.order-page .grass { flex: 1; }
+
+@media (min-width: 56rem) {
+  /* The beekeeper stands between the two columns, on the same grass */
+  .order-page main { --u: clamp(.6px, min(.075vw, .15svh), 1.3px); position: relative; }
+  .order-page .scene { --u: inherit; position: absolute; inset: auto 0 0; }
+  .order-page .order {
+    z-index: 1;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(171 * var(--u) + 3rem);
+    padding-bottom: calc(94 * var(--u) + .5rem);
+  }
+  .order-page h1 { font-size: clamp(3.25rem, min(5.5vw, 12svh), 5rem); }
+}
+
+/* Between the two pages, the beekeeper slides to the new position */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .beekeeper { view-transition-name: beekeeper; }
+}

@@ -5,12 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Remove when the site goes live -->
   <meta name="robots" content="noindex">
-  <title>Le Rucher des Acacias</title>
+  <title>Le Rucher des Acacias, miel récolté en France</title>
+  <meta name="description" content="Le miel de Yassine Benhafed, apiculteur récoltant à Seyssinet-Pariset, en Isère. Pot de 500 g, récolté en France.">
+  <meta name="theme-color" content="#faf5eb">
+  <link rel="icon" href="images/bee-1.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/italiana.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <nav aria-label="Navigation principale">
+    <a href="./" aria-current="page">Accueil</a>
+    <a class="button" href="commander.html">Commander</a>
+  </nav>
+
   <main>
-    <h1>Le Rucher des Acacias</h1>
+    <div class="intro">
+      <div>
+        <h1>Le Rucher <span>des Acacias</span></h1>
+        <p>Le miel de Yassine Benhafed, apiculteur récoltant à&nbsp;Seyssinet-Pariset.</p>
+      </div>
+      <section class="label" aria-labelledby="honey-title">
+        <h2 id="honey-title">Miel<img src="images/bee-1.svg" alt="" width="76" height="68"></h2>
+        <div class="flag"></div>
+        <p class="price">500&nbsp;g <span aria-hidden="true">·</span> <strong>7&nbsp;€</strong></p>
+        <p class="details"><span>soit 14&nbsp;€ le kg</span> <span>Récolté en France</span></p>
+      </section>
+    </div>
+
+    <div class="scene">
+      <span class="grass"></span>
+      <img class="hive" src="images/hive.svg" alt="Dessin à l'encre d'une ruche en bois sur pieds, dans les fleurs" width="318" height="306">
+      <span class="grass middle">
+        <img class="bee bee-left" src="images/bee-1.svg" alt="" width="76" height="68">
+        <img class="bee bee-right" src="images/bee-2.svg" alt="" width="72" height="63">
+      </span>
+      <img class="beekeeper" src="images/beekeeper.svg" alt="Dessin à l'encre d'un apiculteur de dos, en chapeau à large bord" width="171" height="366">
+      <span class="grass"></span>
+    </div>
   </main>
+
+  <footer><a href="mentions-legales.html">Mentions légales</a></footer>
 </body>
 </html>
